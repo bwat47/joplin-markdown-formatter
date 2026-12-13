@@ -12,20 +12,22 @@
 
 import type { Root } from 'mdast';
 
+import type { RuleName } from './types';
+
 interface AnyNode {
     type: string;
     children?: AnyNode[];
     [key: string]: unknown;
 }
 
-export function isStructurallyEqual(before: Root, after: Root, ruleName?: string): boolean {
+export function isStructurallyEqual(before: Root, after: Root, ruleName?: RuleName): boolean {
     return (
         JSON.stringify(normalizeNode(before as unknown as AnyNode, ruleName)) ===
         JSON.stringify(normalizeNode(after as unknown as AnyNode, ruleName))
     );
 }
 
-function normalizeNode(node: AnyNode, ruleName?: string, insideLink = false): AnyNode {
+function normalizeNode(node: AnyNode, ruleName?: RuleName, insideLink = false): AnyNode {
     const copy: AnyNode = { ...node };
     delete copy.position;
     dropExemptFields(copy, ruleName);
@@ -55,7 +57,7 @@ function trimTaskMarkerSpacing(children: AnyNode[]): AnyNode[] {
 }
 
 /** Drop the fields a rule is allowed to change, so both sides compare equal. */
-function dropExemptFields(copy: AnyNode, ruleName?: string): void {
+function dropExemptFields(copy: AnyNode, ruleName?: RuleName): void {
     // Tight/loose is derived from blank lines rather than owned by one rule: any
     // rule that moves a blank line near a list boundary changes it legitimately
     // (e.g. headingIndentation unindenting a heading inside a list item). So this
@@ -76,7 +78,7 @@ function dropExemptFields(copy: AnyNode, ruleName?: string): void {
 }
 
 /** Normalize the text differences a rule is allowed to introduce, in place. */
-function normalizeTextValue(copy: AnyNode, ruleName: string | undefined, insideLink: boolean): void {
+function normalizeTextValue(copy: AnyNode, ruleName: RuleName | undefined, insideLink: boolean): void {
     if (copy.type !== 'text' || typeof copy.value !== 'string') return;
     // quoteStyle legitimately converts quote characters in prose text.
     let value = ruleName === 'quoteStyle' ? copy.value.replace(/[“”]/g, '"').replace(/[‘’]/g, "'") : copy.value;
@@ -87,7 +89,7 @@ function normalizeTextValue(copy: AnyNode, ruleName: string | undefined, insideL
 function normalizeChildren(
     children: AnyNode[],
     parentType: string,
-    ruleName: string | undefined,
+    ruleName: RuleName | undefined,
     insideLink: boolean
 ): AnyNode[] {
     const isLink = parentType === 'link' || parentType === 'linkReference';

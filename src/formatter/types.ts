@@ -155,8 +155,41 @@ export interface RuleContext {
     options: FormatterOptions;
 }
 
+/**
+ * Every rule's name. A closed union rather than `string` so a renamed or
+ * mistyped rule name — in a rule definition or in a verify.ts exemption — is a
+ * compile error instead of a silently disabled exemption.
+ */
+export type RuleName =
+    | 'blockquoteMarkerSpacing'
+    | 'blockquoteSpacing'
+    | 'codeBlockLanguage'
+    | 'codeBlockSpacing'
+    | 'collapseBlankLines'
+    | 'emphasisStyle'
+    | 'finalNewline'
+    | 'frontmatterSpacing'
+    | 'headingIndentation'
+    | 'headingLevels'
+    | 'headingMarkerSpacing'
+    | 'headingSpacing'
+    | 'leadingBlankLines'
+    | 'linkTextSpacing'
+    | 'listBoundarySpacing'
+    | 'listIndentation'
+    | 'listMarkers'
+    | 'listSpacing'
+    | 'mathBlockSpacing'
+    | 'orderedListNumbers'
+    | 'paragraphSpacing'
+    | 'quoteStyle'
+    | 'tableSpacing'
+    | 'tableStyle'
+    | 'thematicBreaks'
+    | 'trimTrailingWhitespace';
+
 export interface Rule {
-    name: string;
+    name: RuleName;
     isEnabled(options: FormatterOptions): boolean;
     /** Return non-overlapping edits against `context.text`. Offsets must reference the current text. */
     apply(context: RuleContext): Edit[];

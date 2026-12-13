@@ -1,12 +1,12 @@
 import type { Node } from 'unist';
 
 import { computeLineStarts, isBlankLine, lineIndexOfOffset, lineStartAt } from '../lines';
-import type { Edit, FormatterOptions, Rule, RuleContext } from '../types';
+import type { Edit, FormatterOptions, Rule, RuleContext, RuleName } from '../types';
 import { walkWithAncestors } from '../walk';
 
 interface BlockSpacingConfig {
     /** Rule name, e.g. `'headingSpacing'`. */
-    name: string;
+    name: RuleName;
     /** Boolean option that toggles the rule. */
     option: keyof FormatterOptions;
     /** mdast node type to space, e.g. `'heading'` or `'code'`. */
