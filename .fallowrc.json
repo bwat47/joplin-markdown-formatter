@@ -7,11 +7,11 @@
         "enabled": true
     },
     "rules": {
-        "complexity-crap": "off",
-        "dev-dependencies-in-production": "off",
+        "high-crap-score": "off",
+        "dev-dependency-in-production": "off",
         "private-type-leak": "off",
-        "test-only-exports": "warn",
-        "require-suppression-reason": "error"
+        "test-only-export": "warn",
+        "missing-suppression-reason": "error"
     },
     "health": {
         "maxCognitive": 15,
