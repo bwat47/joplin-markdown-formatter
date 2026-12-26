@@ -1,3 +1,4 @@
 {
-    "minimumHeadingLevel": "firstHeading"
+    "minimumHeadingLevel": "firstHeading",
+    "convertSetextHeadings": false
 }

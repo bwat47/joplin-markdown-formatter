@@ -33,6 +33,8 @@ export interface FormatterOptions {
     normalizeHeadingMarkerSpacing: boolean;
     /** Normalize whitespace after blockquote `>` marker(s) to one space. */
     normalizeBlockquoteMarkerSpacing: boolean;
+    /** Rewrite single-line setext (underlined) headings as ATX headings. */
+    convertSetextHeadings: boolean;
     /** Remove up to three leading spaces before root-level ATX heading markers. */
     removeHeadingIndentation: boolean;
     /** Ensure root-level paragraphs have one blank line before and after neighboring content. */
@@ -104,6 +106,7 @@ export const DEFAULT_OPTIONS: FormatterOptions = {
     ensureHeadingBlankLines: true,
     normalizeHeadingMarkerSpacing: true,
     normalizeBlockquoteMarkerSpacing: true,
+    convertSetextHeadings: true,
     removeHeadingIndentation: true,
     ensureParagraphBlankLines: true,
     ensureCodeBlockBlankLines: true,
@@ -183,6 +186,7 @@ export type RuleName =
     | 'orderedListNumbers'
     | 'paragraphSpacing'
     | 'quoteStyle'
+    | 'setextHeadings'
     | 'tableSpacing'
     | 'tableStyle'
     | 'thematicBreaks'

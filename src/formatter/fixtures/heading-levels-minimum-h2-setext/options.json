@@ -1,3 +1,4 @@
 {
-    "minimumHeadingLevel": "h2"
+    "minimumHeadingLevel": "h2",
+    "convertSetextHeadings": false
 }

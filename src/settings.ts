@@ -20,6 +20,7 @@ const OPTION_KEYS: Array<keyof FormatterOptions> = [
     'trimTrailingWhitespace',
     'ensureHeadingBlankLines',
     'normalizeHeadingMarkerSpacing',
+    'convertSetextHeadings',
     'removeHeadingIndentation',
     'ensureParagraphBlankLines',
     'ensureCodeBlockBlankLines',
@@ -228,6 +229,15 @@ export async function registerSettings(): Promise<void> {
             description:
                 'Use one space between ATX heading markers and heading text, including optional closing markers.',
         },
+        convertSetextHeadings: {
+            value: DEFAULT_OPTIONS.convertSetextHeadings,
+            type: SettingItemType.Bool,
+            section: SECTION,
+            public: true,
+            label: 'Convert setext headings to ATX',
+            description:
+                'Rewrite underlined headings (=== or ---) as # or ## headings. Headings whose text spans multiple lines are unchanged.',
+        },
         removeHeadingIndentation: {
             value: DEFAULT_OPTIONS.removeHeadingIndentation,
             type: SettingItemType.Bool,
@@ -341,7 +351,7 @@ export async function registerSettings(): Promise<void> {
             },
             label: 'Minimum heading level',
             description:
-                'Shallowest heading level the note may use, applied by the heading level increment rule. H2 moves every heading by the same amount so the first one becomes level 2, keeping the note’s relative hierarchy. First heading keeps the first heading as written and raises any later heading that goes above it. Setext (underlined) headings are left as written.',
+                'Shallowest heading level the note may use, applied by the heading level increment rule. H2 moves every heading by the same amount so the first one becomes level 2, keeping the note’s relative hierarchy. First heading keeps the first heading as written and raises any later heading that goes above it. Setext (underlined) headings that are not converted to ATX are left as written.',
         },
         collapseBlankLines: {
             value: DEFAULT_OPTIONS.collapseBlankLines,

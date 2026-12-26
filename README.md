@@ -38,6 +38,7 @@ Configure rules under **Markdown Formatter** in Joplin's plugin settings.
 | Normalize heading level increments | On      | Lower skipped heading levels so headings increase one level at a time.                                                                                  |
 | Minimum heading level              | None    | Floor for heading levels (`H2` shifts all headings proportionally; `first heading` keeps the first heading and raises shallower ones; `none` disables). |
 | Normalize heading marker spacing   | On      | Use one space between ATX heading markers and text, including optional closing markers.                                                                 |
+| Convert setext headings to ATX     | On      | Rewrite underlined (`===` / `---`) headings as `#` / `##` headings; headings whose text spans multiple lines are unchanged.                             |
 | Remove heading indentation         | On      | Move root-level ATX headings to column 0 without affecting indented code or nested headings.                                                            |
 
 ### Lists

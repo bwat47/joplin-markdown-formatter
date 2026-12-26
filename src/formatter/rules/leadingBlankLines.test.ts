@@ -26,7 +26,9 @@ describe('leadingBlankLines', () => {
     test('keeps blank lines that stop a --- block from becoming front matter', () => {
         const input = '\n\n---\n\ntitle: Note\n---\n';
 
-        expect(expectIdempotent(input, { ...options, thematicBreakMarker: '---' })).toEqual({
+        expect(
+            expectIdempotent(input, { ...options, thematicBreakMarker: '---', convertSetextHeadings: false })
+        ).toEqual({
             text: input,
             skippedRules: [],
         });

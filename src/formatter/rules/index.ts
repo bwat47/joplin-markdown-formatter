@@ -21,6 +21,7 @@ import { mathBlockSpacing } from './mathBlockSpacing';
 import { orderedListNumbers } from './orderedListNumbers';
 import { paragraphSpacing } from './paragraphSpacing';
 import { quoteStyle } from './quoteStyle';
+import { setextHeadings } from './setextHeadings';
 import { tableSpacing } from './tableSpacing';
 import { tableStyle } from './tableStyle';
 import { thematicBreaks } from './thematicBreaks';
@@ -45,6 +46,7 @@ export const rules: Rule[] = [
     listIndentation,
     listBoundarySpacing,
     tableStyle,
+    setextHeadings,
     headingIndentation,
     headingLevels,
     headingMarkerSpacing,

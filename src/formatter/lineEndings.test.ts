@@ -10,6 +10,7 @@ const inputs: NamedInput[] = [
     { name: 'empty document', input: '' },
     { name: 'CRLF whitespace-only document', input: ' \t\r\n\t\r\n' },
     { name: 'CRLF document without final newline', input: '# Title\r\nBody' },
+    { name: 'CRLF setext heading', input: 'Title  \r\n===\r\nBody' },
     { name: 'CRLF document with trailing blank lines', input: 'Text\r\n\r\n\r\n' },
     { name: 'CRLF hard break and trailing spaces', input: 'hard  \r\nnext   \r\n' },
     { name: 'closed CRLF fenced code block', input: '```txt\r\ncode   \r\n```\r\n\r\n' },
